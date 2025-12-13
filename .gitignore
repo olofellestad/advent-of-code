@@ -3,3 +3,5 @@ main
 README.md
 clean/
 gold
+silver
+.clangd

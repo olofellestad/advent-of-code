@@ -43,7 +43,8 @@ int main(void)
 			} while (line[i++] == ',');
 
 			// process
-			int correct = 1;
+			// int correct = 1;
+			int fixed = 0;
 
 			for (int pi = 0; pi < p; pi++)
 			{
@@ -54,16 +55,22 @@ int main(void)
 						for (int pj = 0; pj < pi; pj++)
 						{
 							if (pages[pj] == rules[ri].b)
-								correct = 0;
+							{
+								int tmp = pages[pj];
+								pages[pj] = pages[pi];
+								pages[pi] = tmp;
+								fixed = 1;
+							}
 						}
 					}
 				}
 			}
 			
-			if (correct)
+			if (/*correct*/fixed)
 			{
 				int middle = p / 2;
 				sum += pages[middle];
+				printf("%i\n", pages[middle]);
 			}
 		}
 	}
